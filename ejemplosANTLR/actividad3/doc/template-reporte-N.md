@@ -14,6 +14,7 @@ Sustituye los campos entre `[corchetes]` antes de enviarlo.
 >
 > ---
 >
+
 > **Iteración [NÚMERO] — [TEMA]**
 >
 > **¿Qué hace el compilador ahora que no hacía antes?**

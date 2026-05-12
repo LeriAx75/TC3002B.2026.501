@@ -1,0 +1,3 @@
+# Caso: entero grande
+# Esperado en QtSPIM: 1000
+print 1000

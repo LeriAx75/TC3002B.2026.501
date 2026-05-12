@@ -1,0 +1,3 @@
+# Caso: leer una variable sin asignarla antes
+# Comportamiento actual: reserva la variable en .data con 0 e imprime 0
+print z

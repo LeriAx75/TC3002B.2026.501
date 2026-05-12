@@ -1,0 +1,3 @@
+# Caso: cadena de texto
+# Esperado en QtSPIM: hola mundo
+print "hola mundo"

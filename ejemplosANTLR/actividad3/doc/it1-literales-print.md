@@ -76,12 +76,12 @@ Ajusta según lo que ya tengas. Úsalo como punto de partida, no copiar/pegar ci
 
 **¿Qué decidió el modelo sobre cómo guardar una cadena en memoria?**
 
-> _
+> Todas las cadenas se almacenan en la sección .data con una etiqueta única de formato str_#, finalmente agrega la directiva .asciiz_
 
 **`[FF:16]` y `255` deben imprimir lo mismo. ¿Lo hacen? ¿Por qué?**
 
-> _
+> Sí, ambos deben imprimir el mismo valor numérico (255) porque el método _parse_number está diseñado específicamente para interpretar números en diferentes bases. Cuando recibe un token como "[FF:16]", detecta que comienza y termina con corchetes, separa los dígitos "FF" de la base "16" usando el separador ":", y llama a int("FF", 16) que convierte el hexadecimal FF al entero 255. Por otro lado, cuando recibe "255" como token, simplemente ejecuta int("255") que lo interpreta como decimal._
 
 **¿Qué pasaría si escribes `[29:2]`? (el dígito 9 no existe en base 2 XD) ¿Lo probaste?**
 
-> _
+>Saca invalid literal for int() with base 2: '29' _

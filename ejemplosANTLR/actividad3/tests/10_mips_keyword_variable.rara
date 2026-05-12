@@ -1,0 +1,4 @@
+# Caso: variable con nombre igual a una instruccion MIPS
+# Esperado en QtSPIM: 7
+add <-- 7
+print add

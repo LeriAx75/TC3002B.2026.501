@@ -59,12 +59,13 @@ sin haberla asignado. ¿Qué hace tu compilador? ¿Debería ser un error?
 
 **¿Cómo decidió el modelo reservar espacio para la variable? ¿Dónde queda en el archivo `.asm`?**
 
-> _
+> El creador reserva espacio para las variables mediante el método `_ensure_variable`, que mantiene un diccionario `self.variables` para registrar cada nombre de variable y su etiqueta correspondiente. Cuando se encuentra una variable por primera vez (ya sea en una asignación o al cargar su valor), se genera una etiqueta única con el formato `var_nombre` y se añade una directiva `.word 0` a la lista `self.data`, que luego aparecerá en la sección `.data` del archivo `.asm` final. Por ejemplo, si el programa usa una variable llamada `x`, en el ensamblador se verá `var_x: .word 0`, que reserva 4 bytes (una palabra) en memoria inicializados a cero, mientras que en la sección `.text` las instrucciones como `sw $t0, var_x` o `lw $t0, var_x` acceden a esa posición de memoria para leer o escribir el valor de la variable.
 
 **Prueba b <-- 5 ¿Qué se genera, qué hace QtSpim? 
 
-> _
+> ori `$8`, `$0`, 5 = li `$t0`, 5 - Carga el valor 5 en registro `$t0`
+> lui `$1`, 4097 + sw `$8`, `0($1)` = sw `$t0`, var_b - Guarda el valor 5 en la variable var_b. > 4097 en hexadecimal es 0x1001, que junto con el desplazamiento 0 forma la dirección 0x10010000 (inicio de la sección .data)
 
 **¿Qué pasa si asignas una variable dos veces? 
 
-> _
+> Primero carga el valor 5 en el registro `$t0` y lo guarda en la dirección de memoria 0x10010000 correspondiente a var_b, luego inmediatamente después carga el valor 10 en $t0 y lo guarda en la misma dirección, sobrescribiendo el valor anterior.

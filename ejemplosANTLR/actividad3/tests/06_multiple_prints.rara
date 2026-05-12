@@ -1,0 +1,12 @@
+# Caso: varios print seguidos
+# Esperado en QtSPIM:
+# 5
+# 1000
+# 255
+# 10
+# hola mundo
+print 5
+print 1000
+print [FF:16]
+print [1010:2]
+print "hola mundo"

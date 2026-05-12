@@ -1,0 +1,6 @@
+# Caso: numero en base 16 y su equivalente decimal
+# Esperado en QtSPIM:
+# 255
+# 255
+print [FF:16]
+print 255

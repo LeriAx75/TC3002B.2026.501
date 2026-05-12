@@ -1,0 +1,4 @@
+# Caso: numero en base 2
+# [1010:2] equivale manualmente a 10
+# Esperado en QtSPIM: 10
+print [1010:2]

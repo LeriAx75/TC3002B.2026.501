@@ -1,0 +1,4 @@
+# Caso: asignar un valor a una variable e imprimirla
+# Esperado en QtSPIM: 10
+x <-- 10
+print x

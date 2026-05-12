@@ -1,0 +1,4 @@
+# Caso leer b <-- 5
+# Esperado en QtSPIM: guarda el valor 5 en la variable b
+b <-- 5
+b <-- 10
