@@ -1,6 +1,6 @@
 grammar RaraLang;
 
-// RaraLang - Iteracion 2: literales, strings, print, variables y asignacion.
+// RaraLang - Iteracion 4: literales, strings, variables y operadores enteros.
 
 prog : stmt* EOF ;
 
@@ -10,16 +10,32 @@ stmt
     ;
 
 expr
-    : INT           #int
-    | BASED_NUMBER  #based
-    | STRING        #string
-    | ID            #var
+    : op=(NEGATE | MINUS) expr  #neg
+    | LPAREN expr RPAREN        #paren
+    | expr op=(TIMES | DIVIDE) expr
+                            #mulDiv
+    | expr op=(PLUS | MINUS | MODULO | DOUBLE_PLUS | AVERAGE) expr
+                            #addSub
+    | INT                   #int
+    | BASED_NUMBER          #based
+    | STRING                #string
+    | ID                    #var
     ;
 
 // Keywords
 
 PRINT : 'print' ;
 ASSIGN : '<--' ;
+PLUS   : '+' ;
+MINUS  : '-' ;
+TIMES  : '×' ;
+DIVIDE : '÷' ;
+MODULO : '⊞' ;
+DOUBLE_PLUS : '⊠' ;
+AVERAGE : '≈' ;
+NEGATE : '±' ;
+LPAREN : '(' ;
+RPAREN : ')' ;
 
 // Literales e identificadores
 

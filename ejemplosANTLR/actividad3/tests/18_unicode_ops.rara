@@ -1,0 +1,16 @@
+# Caso: operadores Unicode enteros
+# Esperado en QtSPIM:
+# 1
+# 13
+# 5
+# -2
+# -8
+# 5
+# 15
+print 10 ⊞ 3
+print 4 ⊠ 5
+print 7 ≈ 3
+print (±3) ≈ (±1)
+print ±8
+print ± ±5
+print 2 + 3 ⊠ 5

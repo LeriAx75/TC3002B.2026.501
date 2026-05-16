@@ -1,0 +1,3 @@
+# Caso: los parentesis cambian el orden de evaluacion
+# Esperado en QtSPIM: 20
+print (2 + 3) × 4

@@ -78,12 +78,12 @@ Tu suite debe cubrir:
 
 **`a ≈ b` con `a = -3` y `b = -1`: ¿qué resultado da tu compilador? ¿Es el esperado si "piso" significa redondear hacia menos infinito?**
 
-> _
+> Dió como resultado -2, lo cual es correcto.
 
 **La especificación de `⊠` dice `2a + b`, no `a × b`. ¿En qué caso daría el mismo resultado que la multiplicación? ¿En cuáles no?**
 
-> _
+> a ⊠ b daría el mismo resultado que a × b únicamente cuando 2a + b = a × b, es decir, cuando 2a + b = ab. Despejando: 2a + b = ab → 2a + b - ab = 0 → b - ab = -2a → b(1 - a) = -2a → b = -2a/(1-a). Para enteros esto ocurre en casos muy específicos como a = 2, b = 4 (pues 2⊠4 = 2×2+4 = 8 y 2×4 = 8) o a = 3, b = 3 (pues 3⊠3 = 2×3+3 = 9 y 3×3 = 9). En la gran mayoría de los casos no darán el mismo resultado: por ejemplo, 4 ⊠ 5 = 13 mientras que 4 × 5 = 20; 10 ⊠ 2 = 22 vs 10 × 2 = 20; 1 ⊠ 10 = 12 vs 1 × 10 = 10. La diferencia es que ⊠ pondera el primer operando al doble antes de sumar el segundo, mientras que la multiplicación estándar no tiene esa ponderación fija.
 
 **`± ±5` debería dar 5. ¿Lo da? ¿Cómo implementó el modelo la doble negación?**
 
-> _
+> Si, La implementación de la negación en el método exitNeg funciona directamente sobre el registro que contiene el valor, aplicando la resta sub `{value['reg']}, $zero, {value['reg']}` que convierte el valor en su negativo. Para la doble negación, el proceso ocurre paso a paso: primero, exitInt(5) apila un entero con registro `$t0` que contiene 5. Luego, el primer exitNeg desapila este valor, ejecuta sub `$t0`, `$zero`, `$t0` (dejando `$t0` con -5), y vuelve a apilar el mismo registro. Finalmente, el segundo exitNeg desapila `$t0` (ahora con -5), ejecuta sub `$t0`, `$zero` , `$t0` (convirtiendo -5 en 5), y lo apila nuevamente.

@@ -1,0 +1,5 @@
+# Caso: expresion aritmetica con variables y parentesis
+# Esperado en QtSPIM: 24
+x <-- 10
+y <-- 3
+print (x + 2) × (y - 1)

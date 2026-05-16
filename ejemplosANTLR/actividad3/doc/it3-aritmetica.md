@@ -74,12 +74,12 @@ Tu suite debe cubrir:
 
 **¿Qué resultado da `2 + 3 × 4` en tu compilador? ¿Es el que esperabas? ¿Cómo lo verificaste?**
 
-> _
+> El resultado que da es 14, lo esperado. Esto se verificó usando QtSpim.
 
 **En la división entera, ¿qué pasa con el residuo? ¿Dónde queda? ¿Se pierde?**
 
-> _
+> Genera la secuencia div seguida de mflo, que almacena únicamente el cociente en el registro destino mientras que el residuo queda en el registro especial hi pero nunca se guarda ni se utiliza. Esto significa que el residuo se pierde desde la perspectiva del programa RaraLang, ya que no hay forma de acceder a él ni a través de una operación de módulo ni mediante ninguna función del lenguaje.
 
 **Explica con tus palabras por qué el orden en que se sacan los registros de la pila importa para la resta.**
 
-> _
+> Porque la operación de resta no es conmutativa, es decir que  a - b es diferente a b - a. En el código exitAddSub, primero se desapila el operando derecho (right) y luego el izquierdo (left), respetando el orden natural de la pila donde el último valor apilado es el primero en salir. Si se invirtiera este orden, se calcularía b - a en lugar de a - b, produciendo un resultado incorrecto y difícil de depurar.

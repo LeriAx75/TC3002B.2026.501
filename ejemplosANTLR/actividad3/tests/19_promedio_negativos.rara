@@ -1,0 +1,8 @@
+# Caso: sacar promedio de números negativos
+# Esperado en QtSPIM:
+# -2
+
+a <-- -3
+b <-- -1
+
+print a ≈ b

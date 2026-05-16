@@ -24,4 +24,4 @@ Decidí guardar cada cadena de texto en `.data` con una etiqueta única como `st
 
 El compilador todavía no maneja variables, expresiones aritméticas, asignaciones, condicionales ni ciclos. Si un número con base contiene dígitos inválidos para esa base, como `[29:2]`, el error ocurre en Python durante la conversión con `int(...)` en lugar de reportarse como un error semántico controlado del compilador.
 
-> Revisado por Arely. Correcciones: ninguna.*
+> *Revisado por Arely. Correcciones: ninguna.*

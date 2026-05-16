@@ -1,0 +1,3 @@
+# Caso: la multiplicacion tiene mayor precedencia que la suma
+# Esperado en QtSPIM: 14
+print 2 + 3 × 4

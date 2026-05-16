@@ -1,0 +1,5 @@
+# Caso: division entre 0
+# Esperado en QtSPIM: Error: division entre cero
+x <-- 10
+y <-- 0
+print (x ÷ y)
